@@ -28,7 +28,7 @@ jobs:
           protocol: ftp
 
           local-dir: ./
-          server-dir: ./
+          server-dir: ./dailydrift.kesug.com/htdocs/
 
           dry-run: true
 
