@@ -1,22 +1,22 @@
 
-name: FTP Deployment Test
+name: FTP Deployment
 
 on:
   workflow_dispatch:
-
-permissions:
-  contents: read
+  push:
+    branches:
+      - main
 
 jobs:
   deploy:
-    name: Test FTP Connection
+    name: Deploy PHP Website
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Project
         uses: actions/checkout@v6
 
-      - name: FTP Dry Run
+      - name: Deploy Files Through FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -24,19 +24,20 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           port: ${{ secrets.FTP_PORT }}
 
-          # Set this according to your FTP client
           protocol: ftp
 
           local-dir: ./
           server-dir: ./dailydrift.kesug.com/htdocs/
 
           dry-run: true
+          dangerous-clean-slate: false
 
           exclude: |
             **/.git*
             **/.git*/**
             **/.github/**
             **/node_modules/**
+            **/phpmyadmin/**
             **/.env
             **/.env.*
             **/backups/**
